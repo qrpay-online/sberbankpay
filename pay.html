@@ -605,17 +605,14 @@
     
     <script>
 
-        const btn = document.querySelector('[data-testid="sberpay-pay-button"]');
+        document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-testid="sberpay-pay-button"]');
         const overlay = document.getElementById('overlay');
-        
-        btn.addEventListener('click', () => {
-            overlay.classList.add('active');
-          });
-        
-          // Клик по заливке снова убирает её
-        overlay.addEventListener('click', () => {
-            overlay.classList.remove('active');
-          });
+        if (!btn) return;
+    
+        console.log('Клик по динамической кнопке', btn);
+        overlay.classList.add('active');
+        });
         
         document.addEventListener('DOMContentLoaded', () => {
            
