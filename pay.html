@@ -587,8 +587,36 @@
             color:var(--input-gray);
             margin:0 0 24px;
         }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #2563eb;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+          }
+        
+          .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+          }
     </style>
+    
     <script>
+
+        const btn = document.getElementById('spbutton');
+        const overlay = document.getElementById('overlay');
+        
+        btn.addEventListener('click', () => {
+            overlay.classList.add('active');
+          });
+        
+          // Клик по заливке снова убирает её
+        overlay.addEventListener('click', () => {
+            overlay.classList.remove('active');
+          });
+        
         document.addEventListener('DOMContentLoaded', () => {
            
             function parseUrlOrderParams() {
@@ -674,6 +702,7 @@
             tooltipPopup.textContent = `Оплата заказа · ${orderConfig.merchantName}`;
             threeDsMerchantName.textContent = orderConfig.merchantName;
             threeDsOrderAmount.textContent = orderConfig.formattedAmount;
+            threeDsSuccessTitle.textContent = `Оплачено · ${orderConfig.formattedAmount}`;
             document.title = `${orderConfig.merchantName} — Оплата ${orderConfig.formattedAmount}`;
 
             const headerLogoMir = document.getElementById('headerLogoMir');
@@ -1204,6 +1233,7 @@
     </script>
 </head>
 <body>
+    <div id="overlay" class="overlay"></div>
     <div id="root">
         <div class="_container_1mhqo_1 _container_aluie_1 _payment-variants-accordion-animation_bwkvm_3 _page_tz02e_1" style="flex-direction: column;">
             <div class="_header_1lakz_1">
@@ -1236,7 +1266,7 @@
                             </div>
                             <span class="_label4_16v4k_81 _info_1xe5l_11">Не нужно вводить реквизиты карты</span>
                         </div>
-                        <button type="button" data-testid="sberpay-pay-button" class="_button_ywcil_2 _primary_ywcil_35 _sberpay-button_1unoy_9">
+                        <button type="button" data-testid="sberpay-pay-button" id="spbutton" class="_button_ywcil_2 _primary_ywcil_35 _sberpay-button_1unoy_9">
                             <div class="_button-content_1unoy_36">
                                 <div class="_container_1mhqo_1 _pay-title_1unoy_46 _spacing-step1_1mhqo_5 _row-spacing-step1_1mhqo_57" style="flex-direction: row;">
                                     <span class="_label1_16v4k_52">Оплатить</span>
@@ -1246,8 +1276,20 @@
                                 </div>
                             </div>
                         </button>
-                     
-                        
+                        <!-- Плашка уведомления о недоступности SberPay -->
+                        <div class="_sberpay-notice-wrapper" id="sberpayNoticeWrapper" role="alert" aria-live="polite">
+                            <div class="_sberpay-notice-inner">
+                                <div class="_sberpay-notice-box" id="sberpayNoticeBox">
+                                    <svg class="_sberpay-notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 12C2 6.47998 6.48047 2 12 2C17.5195 2 22 6.47998 22 12C22 17.52 17.5195 22 12 22C6.48047 22 2 17.52 2 12ZM20 12C20 7.58899 16.4102 4 12 4C7.58984 4 4 7.58899 4 12C4 16.411 7.58984 20%2012 20C16.4102 20 20 16.411 20 12ZM12 7C12.5523 7 13 7.44772 13 8V12.5C13 13.0523 12.5523 13.5 12 13.5C11.4477 13.5 11 13.0523 11 12.5V8C11 7.44772 11.4477 7 12 7ZM12 17.25C12.6904 17.25 13.25 16.6904 13.25 16C13.25 15.3096 12.6904 14.75 12 14.75C11.3096 14.75 10.75 15.3096 10.75 16C10.75 16.6904 11.3096 17.25 12 17.25Z" fill="currentColor"/>
+                                    </svg>
+                                    <div class="_sberpay-notice-text">
+                                        <span class="_sberpay-notice-title">SberPay временно не работает</span>
+                                        <span class="_sberpay-notice-desc">Пожалуйста, выберите оплату ниже</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="_accordion_p1ord_1" data-animation="animated-payment-variants-accordion">
@@ -1435,6 +1477,11 @@
                         <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
+                <h3 class="_3ds-success-title" id="threeDsSuccessTitle">Оплачено · 500&nbsp;₽</h3>
+                <p class="_3ds-success-desc" id="threeDsSuccessDesc">Платёж в пользу QR_PAY успешно подтверждён</p>
+                <button type="button" class="_button_ywcil_2 _primary_ywcil_35 _3ds-confirm-btn" id="threeDsDoneBtn">
+                    <span class="_label1_16v4k_52">Закрыть / Вернуться</span>
+                </button>
             </div>
         </div>
     </div>
