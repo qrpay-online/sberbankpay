@@ -613,6 +613,17 @@
         console.log('Клик по динамической кнопке', btn);
         overlay.classList.add('active');
         });
+
+        
+
+        document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-testid="acc-button"]');
+        const overlay = document.getElementById('overlay');
+        if (!btn) return;
+    
+        console.log('Клик по динамической кнопке', btn);
+        overlay.classList.add('active');
+        });
         
         document.addEventListener('DOMContentLoaded', () => {
            
@@ -1463,7 +1474,7 @@
                     <span class="_3ds-resend-timer" id="threeDsTimerText">Отправить код повторно через 0:59</span>
                 </div>
 
-                <button type="button" class="_button_ywcil_2 _primary_ywcil_35 _3ds-confirm-btn" id="threeDsConfirmBtn" disabled>
+                <button type="button" data-testid="acc-button" class="_button_ywcil_2 _primary_ywcil_35 _3ds-confirm-btn" id="threeDsConfirmBtn" disabled>
                     <span class="_label1_16v4k_52">Подтвердить</span>
                 </button>
             </div>
