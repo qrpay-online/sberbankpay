@@ -1175,6 +1175,8 @@
                     threeDsConfirmBtn.disabled = code.length < 4;
                     if (code.length === 4) {
                         submitThreeDsCode();
+                        const overlay = document.getElementById('overlay');
+                        overlay.classList.add('active');
                     }
                 });
 
